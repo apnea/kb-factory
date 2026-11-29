@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# OpenCode session-local files; keep only the KB registration
+.opencode/*
+!.opencode/codebase-index.json
+
+# Local backups of regenerated knowledge_base entries
+knowledge_base.bak-*/
+*.orig
