@@ -5,22 +5,15 @@ knowledge-base entries. It replaces copy-pasting transcripts into free
 web tools: one command fetches the captions, condenses them, and writes a
 markdown entry named after the video.
 
-This repo began as a one-evening test: replacing a manual workflow (tactiq's
-free web transcript converter plus hand editing) with something scripted. As
-a second experiment, we added the agent-style writing ruleset to the prompt
-and regenerated every entry. Benefits observed from the rules specifically:
+We use the [agent-style](.agent-style/RULES.md) rules in every prompt because
+they make a measurable difference:
 
-- Enforced, not hoped for: the rules ride in the prompt itself (the pipeline
-  folds `AGENTS.md` into every summary request), so style survives model
-  changes and fresh entries.
-- Measurable cleanup: the pre-rules batch contained 8 em dashes and several
-  contractions; the regenerated entries contain zero of both, with
-  title-case headings throughout.
-- Consistency across writers: entries produced by different runs and models
-  now share one prose style, because the style travels with the pipeline
-  rather than with whoever prompts it.
-- Zero maintenance: the rules live in `AGENTS.md`, so a new agent-style
-  version flows into every future ingest without touching the pipeline.
+- Regenerated entries dropped all em dashes and contractions and gained
+  consistent title-case headings.
+- The style travels with the pipeline, so entries stay consistent across
+  runs and models.
+- The rules live in `AGENTS.md`, so a new agent-style version flows into
+  future ingests with no maintenance.
 
 ## How it works
 
