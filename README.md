@@ -5,6 +5,23 @@ knowledge-base entries. It replaces copy-pasting transcripts into free
 web tools: one command fetches the captions, condenses them, and writes a
 markdown entry named after the video.
 
+This repo began as a one-evening test: replacing a manual workflow (tactiq's
+free web transcript converter plus hand editing) with something scripted. The
+benefits we found:
+
+- One command per video: no web forms, no copy-paste, no manual cleanup.
+- Consistent, style-governed output: the agent-style ruleset is folded into
+  every prompt, so regeneration keeps the same structure and prose style.
+- An automatic "People and Artifacts Referenced" appendix per entry, which
+  the free web tools do not provide.
+- Caption garbles are flagged inline as "(as heard: ...)" instead of
+  silently entering the knowledge base.
+- Provenance per entry: title, source URL, and ingest date in a header,
+  with the filename taken from the video title.
+- Runs on subscriptions you may already have: OpenCode with the Z.ai GLM
+  coding plan by default, or OpenRouter's free tier with `-m free`.
+- Roughly one minute per video end to end.
+
 ## How it works
 
 ```
