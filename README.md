@@ -6,21 +6,21 @@ web tools: one command fetches the captions, condenses them, and writes a
 markdown entry named after the video.
 
 This repo began as a one-evening test: replacing a manual workflow (tactiq's
-free web transcript converter plus hand editing) with something scripted. The
-benefits we found:
+free web transcript converter plus hand editing) with something scripted. As
+a second experiment, we added the agent-style writing ruleset to the prompt
+and regenerated every entry. Benefits observed from the rules specifically:
 
-- One command per video: no web forms, no copy-paste, no manual cleanup.
-- Consistent, style-governed output: the agent-style ruleset is folded into
-  every prompt, so regeneration keeps the same structure and prose style.
-- An automatic "People and Artifacts Referenced" appendix per entry, which
-  the free web tools do not provide.
-- Caption garbles are flagged inline as "(as heard: ...)" instead of
-  silently entering the knowledge base.
-- Provenance per entry: title, source URL, and ingest date in a header,
-  with the filename taken from the video title.
-- Runs on subscriptions you may already have: OpenCode with the Z.ai GLM
-  coding plan by default, or OpenRouter's free tier with `-m free`.
-- Roughly one minute per video end to end.
+- Enforced, not hoped for: the rules ride in the prompt itself (the pipeline
+  folds `AGENTS.md` into every summary request), so style survives model
+  changes and fresh entries.
+- Measurable cleanup: the pre-rules batch contained 8 em dashes and several
+  contractions; the regenerated entries contain zero of both, with
+  title-case headings throughout.
+- Consistency across writers: entries produced by different runs and models
+  now share one prose style, because the style travels with the pipeline
+  rather than with whoever prompts it.
+- Zero maintenance: the rules live in `AGENTS.md`, so a new agent-style
+  version flows into every future ingest without touching the pipeline.
 
 ## How it works
 
