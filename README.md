@@ -37,6 +37,11 @@ mis-transcribed by auto-captions are marked inline as "(as heard: ...)".
   existing login (here: the Z.ai GLM coding plan). Alternative: a free
   OpenRouter key in the environment (`OPENROUTER_API_KEY`), then `-m free`.
 - `yt-dlp` on PATH (used for title lookup and caption fallback).
+- [agent-style](.agent-style/RULES.md), the writing-ruleset prompt payload.
+  It is installed in this repo (`AGENTS.md` plus `.agent-style/RULES.md`), so
+  a clone already contains it. It is still a requirement rather than optional
+  documentation: `scripts/ingest.sh` reads `AGENTS.md` and folds it into every
+  prompt, so the pipeline fails or loses its style rules without it.
 
 ## Usage
 
