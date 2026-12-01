@@ -9,3 +9,4 @@ Thumbs.db
 # OpenCode session-local files; keep only the KB registration
 .opencode/*
 !.opencode/codebase-index.json
+opencode.json
