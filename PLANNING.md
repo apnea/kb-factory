@@ -1,5 +1,19 @@
 # Planning
 
+## Current State
+
+Next step: sage-wiki trial step 5, MCP wiring into OpenCode (steps 1-4
+done 2026-12-02; see notes/2026-12-02-sage-wiki-trial-plan.md for the full
+round-2 findings — triples now produce evidenced edges; 15 entity-resolution
+proposals await user review via `ontology resolve --review`). Also pending:
+the "(as heard)" alias table stays manual — GLM resolution does not propose
+person-alias pairs. Canonical plan and status:
+notes/2026-12-02-sage-wiki-trial-plan.md. Run commands with the Docker
+template in the plan doc (`--network host`, `:Z` mounts,
+`-u $(id -u):$(id -g)`, key sourced from `~/.zai_api_key`). Never write
+into `knowledge_base/` from sage-wiki; it is mounted read-only. Corpus
+context: notes/2026-12-01-knowledge-base-approaches.md.
+
 ## Future Enhancements
 
 - **Knowledge graph view.** Parse the "People and Artifacts Referenced"
@@ -27,8 +41,23 @@
   probabilistic matching is needed at scale.
 - **Static-site export.** Publish `knowledge_base/` as a browsable site with
   search, for example via GitHub Pages.
+- **Sage-wiki trial.** Evaluate sage-wiki as the agent-facing knowledge
+  layer over the corpus, per
+  notes/2026-12-02-sage-wiki-trial-plan.md. Trial project lives at
+  `~/src/sage-trial/` (Docker image v0.2.13, z.ai coding endpoint for
+  language models, local Ollama for embeddings, this repo's
+  `knowledge_base/` mounted read-only). Steps 1-2 (install, project setup)
+  are done; step 3 is the first compile and needs `ZAI_API_KEY` exported.
 
 ## Done
+
+### 2026-12-02
+
+- Wrote notes/2026-12-02-sage-wiki-trial-plan.md and executed its steps 1-2:
+  pulled ghcr.io/xoai/sage-wiki:v0.2.13, initialized ~/src/sage-trial/ with
+  config validated via doctor (embedding resolves to
+  ollama/nomic-embed-text over --network host; SELinux :Z relabels required
+  on both mounts).
 
 ### 2026-11-30
 
