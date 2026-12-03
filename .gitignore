@@ -10,3 +10,9 @@ Thumbs.db
 .opencode/*
 !.opencode/codebase-index.json
 opencode.json
+
+# Sage-wiki trial project (corpus stays in knowledge_base/)
+sage/.sage/
+sage/events/
+sage/sage.env
+sage/*.lock

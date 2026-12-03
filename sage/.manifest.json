@@ -1,0 +1,791 @@
+{
+  "version": 2,
+  "sources": {
+    "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md": {
+      "hash": "sha256:443e517e354ffd2d9daf360d414e344b70a6786c07c2bd8f19a906166b01baca",
+      "type": "article",
+      "size_bytes": 7863,
+      "added_at": "2026-12-02T13:29:09Z",
+      "compiled_at": "2026-12-02T18:14:07Z",
+      "summary_path": "wiki/summaries/corpus-Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md",
+      "status": "compiled"
+    },
+    "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md": {
+      "hash": "sha256:84ada948cca921221a9dfaf36bbc3fefab554b50f7936296bdbed2f53245ede8",
+      "type": "article",
+      "size_bytes": 5644,
+      "added_at": "2026-12-02T13:29:09Z",
+      "compiled_at": "2026-12-02T18:14:08Z",
+      "summary_path": "wiki/summaries/corpus-He Built An AI Software Factory From Scratch, Here's What He Learned.md",
+      "status": "compiled"
+    },
+    "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md": {
+      "hash": "sha256:7f94b1d3660912d91eda14b45d1af248326cc939144f6eb6e2e3a6e65ecb2ff0",
+      "type": "article",
+      "size_bytes": 6750,
+      "added_at": "2026-12-02T13:29:09Z",
+      "compiled_at": "2026-12-02T18:14:09Z",
+      "summary_path": "wiki/summaries/corpus-Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md",
+      "status": "compiled"
+    },
+    "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md": {
+      "hash": "sha256:2a7f74669ebeed4e8fb764d136597583b63a5335d6a4cbbd880df7c39fc2dadc",
+      "type": "article",
+      "size_bytes": 12536,
+      "added_at": "2026-12-02T13:29:09Z",
+      "compiled_at": "2026-12-02T18:14:09Z",
+      "summary_path": "wiki/summaries/corpus-The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md",
+      "status": "compiled"
+    },
+    "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md": {
+      "hash": "sha256:7e0bbbfa5f02b655406bd67c22153c717724a8dceaa84af6b12d5b0d32ebc4b4",
+      "type": "article",
+      "size_bytes": 9271,
+      "added_at": "2026-12-02T13:29:09Z",
+      "compiled_at": "2026-12-02T18:14:11Z",
+      "summary_path": "wiki/summaries/corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+      "status": "compiled"
+    }
+  },
+  "concepts": {
+    "acceptance-test-driven-development": {
+      "article_path": "wiki/concepts/acceptance-test-driven-development.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "ATDD",
+        "acceptance TDD",
+        "intent as executable behavior-level specifications",
+        "acceptance tdd",
+        "TDD with agents",
+        "acceptance test-driven development"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "agent-constraint-environment": {
+      "article_path": "wiki/concepts/agent-constraint-environment.md",
+      "sources": [
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "constraint-surrounded agents",
+        "surrounding agents with constraints"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "agent-loop": {
+      "article_path": "wiki/concepts/agent-loop.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "agentic loop",
+        "model-controlled loop",
+        "model control of loops enables general computation"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "agent-loop-turing-completeness": {
+      "article_path": "wiki/concepts/agent-loop-turing-completeness.md",
+      "sources": [
+        "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "loop control makes agents Turing complete",
+        "model control of loops enables universal computation"
+      ],
+      "last_compiled": "2026-12-02T18:36:09Z"
+    },
+    "agent-skills": {
+      "article_path": "wiki/concepts/agent-skills.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "skills",
+        "Anthropic skills standard",
+        "skill open standard",
+        "skills as folders"
+      ],
+      "last_compiled": "2026-12-02T14:30:55Z"
+    },
+    "agent-skills-open-standard": {
+      "article_path": "wiki/concepts/agent-skills-open-standard.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "skills open standard",
+        "portable skills"
+      ],
+      "last_compiled": "2026-12-02T14:30:55Z"
+    },
+    "agent-stack-computer-analogy": {
+      "article_path": "wiki/concepts/agent-stack-computer-analogy.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "model is the chip, agent is the operating system, skills are the apps",
+        "skills as apps you install rather than buying a new computer"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "agent-total-how-freedom": {
+      "article_path": "wiki/concepts/agent-total-how-freedom.md",
+      "sources": [
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "freedom over how not what"
+      ],
+      "last_compiled": "2026-12-02T19:47:52Z"
+    },
+    "agents-as-employees-analogy": {
+      "article_path": "wiki/concepts/agents-as-employees-analogy.md",
+      "sources": [
+        "corpus-Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "managing agents like employees",
+        "100 employees vs small core team analogy"
+      ],
+      "last_compiled": "2026-12-02T18:36:09Z"
+    },
+    "ai-bear-phase-begun": {
+      "article_path": "wiki/concepts/ai-bear-phase-begun.md",
+      "sources": [
+        "The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "AI bear market has already begun",
+        "bear phase of the AI boom"
+      ],
+      "last_compiled": "2026-12-02T18:36:09Z"
+    },
+    "ai-bubble-dotcom-analogy": {
+      "article_path": "wiki/concepts/ai-bubble-dotcom-analogy.md",
+      "sources": [
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "AI boom repeating the 2000 dot-com collapse",
+        "Cisco 2000 analogy",
+        "AI bear phase",
+        "AI boom repeats 2000 dot-com collapse",
+        "bear phase already begun",
+        "trillions in capex resting on unrealized revenue and reliability"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "ai-capex-gdp-contribution": {
+      "article_path": "wiki/concepts/ai-capex-gdp-contribution.md",
+      "sources": [
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "data center buildout GDP impact",
+        "Nvidia wealth effect",
+        "AI capex multiplier effects",
+        "AI added ~3 points to GDP",
+        "data center buildout GDP contribution",
+        "second-round multiplier effects",
+        "capex stop removes 3 points, reversal 3 to 6"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "ai-capex-revenue-gap": {
+      "article_path": "wiki/concepts/ai-capex-revenue-gap.md",
+      "sources": [
+        "The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "capex without revenue",
+        "committed capex unsupported by revenue and reliability"
+      ],
+      "last_compiled": "2026-12-02T18:36:09Z"
+    },
+    "ai-coding-industry-convergence-on-atdd": {
+      "article_path": "wiki/concepts/ai-coding-industry-convergence-on-atdd.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "industry catching up on specification-driven ai coding",
+        "independent convergence on test-driven agent development",
+        "independent practitioner convergence on ATDD"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "ai-funding-channels-closing": {
+      "article_path": "wiki/concepts/ai-funding-channels-closing.md",
+      "sources": [
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "closing funding channels behind the boom"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "ai-software-factory": {
+      "article_path": "wiki/concepts/ai-software-factory.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "software factory",
+        "AI factory",
+        "LLM-based automation",
+        "factory as LLM-based automation"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "barbell-economy": {
+      "article_path": "wiki/concepts/barbell-economy.md",
+      "sources": [
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "Garran barbell economy",
+        "weak consumer vs AI-driven growth",
+        "US consumer bottom four income quintiles decline"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "bohm-jacopini-theorem": {
+      "article_path": "wiki/concepts/bohm-jacopini-theorem.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "structured program theorem",
+        "Böhm–Jacopini result",
+        "sequence conditionals loops suffice for Turing computability"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "cisco-dotcom-analogy": {
+      "article_path": "wiki/concepts/cisco-dotcom-analogy.md",
+      "sources": [
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "Cisco 2000 order collapse parallel",
+        "Cisco orders up 70 percent then down 30 percent"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "claude-code": {
+      "article_path": "wiki/concepts/claude-code.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md",
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "Claude Code"
+      ],
+      "last_compiled": "2026-12-02T14:30:55Z"
+    },
+    "cost-of-living-crisis": {
+      "article_path": "wiki/concepts/cost-of-living-crisis.md",
+      "sources": [
+        "The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md",
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "deglobalization-driven cost-of-living crisis",
+        "real restaurant consumption down 4 percent year over year"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "dark-factory": {
+      "article_path": "wiki/concepts/dark-factory.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "unattended AI coding",
+        "lights-out automation",
+        "AI software factory",
+        "lights-out factory",
+        "dark software factory",
+        "lights-out manufacturing"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "executable-specification": {
+      "article_path": "wiki/concepts/executable-specification.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "make the specification executable",
+        "tests as the specification",
+        "agents free over how, constrained over what",
+        "executable spec",
+        "spec-fed-to-model",
+        "behavior-level specification",
+        "behavior-level executable specification"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "general-agent-over-agent-fleet": {
+      "article_path": "wiki/concepts/general-agent-over-agent-fleet.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "fewer skilled agents beat many specialized agents",
+        "model-as-chip agent-as-OS skills-as-apps metaphor",
+        "single general agent",
+        "one agent over many agents",
+        "one general agent beats a fleet of specialized agents",
+        "fewer agents with better skills",
+        "managing agents like a small core team vs 100 employees"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "gherkin": {
+      "article_path": "wiki/concepts/gherkin.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "gherkin tests",
+        "Gherkin tests"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "hallucination-as-intrinsic-property": {
+      "article_path": "wiki/concepts/hallucination-as-intrinsic-property.md",
+      "sources": [
+        "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "hallucination is a property of probabilistic systems",
+        "hallucination as inherent property of LLMs"
+      ],
+      "last_compiled": "2026-12-02T18:36:09Z"
+    },
+    "higher-for-longer-rates": {
+      "article_path": "wiki/concepts/higher-for-longer-rates.md",
+      "sources": [
+        "The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md",
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "higher for longer interest rates",
+        "higher-for-longer rate environment",
+        "rate pressure on construction and autos"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "human-expertise-necessary-for-ai-automation": {
+      "article_path": "wiki/concepts/human-expertise-necessary-for-ai-automation.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md",
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "human engineering expertise remains necessary",
+        "humans continuously improve the automation system",
+        "human engineering expertise required",
+        "unattended AI coding requires continuously improving human system",
+        "Emily Bache opening position"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "independent-discovery-of-atdd": {
+      "article_path": "wiki/concepts/independent-discovery-of-atdd.md",
+      "sources": [
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "convergent independent discovery",
+        "practitioners reached the conclusion independently"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "latent-space-embeddings": {
+      "article_path": "wiki/concepts/latent-space-embeddings.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "embeddings in latent space",
+        "embeddings as points in latent space"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "llm-as-token-machine": {
+      "article_path": "wiki/concepts/llm-as-token-machine.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "brain in a box",
+        "tokens in tokens out",
+        "autoregressive token generation"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "llm-automation-exceeds-deterministic-automation": {
+      "article_path": "wiki/concepts/llm-automation-exceeds-deterministic-automation.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "LLM-based automation achieves more than pure deterministic automation"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "llm-feedback-loop": {
+      "article_path": "wiki/concepts/llm-feedback-loop.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "feedback-loop convergence for LLM output",
+        "LLM convergence loop",
+        "feedback loop convergence on desired output"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "llm-hallucination": {
+      "article_path": "wiki/concepts/llm-hallucination.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "hallucination",
+        "hallucination as inherent property of probabilistic models",
+        "hallucination as property of probabilistic systems",
+        "brain in a box, tokens in tokens out"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "llm-not-a-database": {
+      "article_path": "wiki/concepts/llm-not-a-database.md",
+      "sources": [
+        "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md",
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "llm is not a database",
+        "llms store no facts",
+        "embeddings as points in latent space",
+        "latent space embeddings",
+        "LLMs store no facts"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "llm-sycophancy": {
+      "article_path": "wiki/concepts/llm-sycophancy.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "LLMs tell you what you want to hear"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "llm-unreliability": {
+      "article_path": "wiki/concepts/llm-unreliability.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "LLMs cannot be trusted",
+        "LLM sycophancy",
+        "transformers with noise",
+        "LLMs lie",
+        "transformers with noise in them",
+        "Justin McCarthy noise characterization"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "mutation-testing": {
+      "article_path": "wiki/concepts/mutation-testing.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "neurosymbolic-ai": {
+      "article_path": "wiki/concepts/neurosymbolic-ai.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "neuro-symbolic AI",
+        "probabilistic reasoning inside, logical constraints outside",
+        "probabilistic reasoning on the inside, logical constraints on the outside"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "no-code-reading-practice": {
+      "article_path": "wiki/concepts/no-code-reading-practice.md",
+      "sources": [
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "stop reading agent code"
+      ],
+      "last_compiled": "2026-12-02T19:47:52Z"
+    },
+    "no-engineers-company-fantasy": {
+      "article_path": "wiki/concepts/no-engineers-company-fantasy.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "hideous capitalist fantasy",
+        "company with no engineers where the CEO just has ideas"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "nvidia-wealth-effect": {
+      "article_path": "wiki/concepts/nvidia-wealth-effect.md",
+      "sources": [
+        "The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md",
+        "../corpus/The AI Boom Is About To Repeat 2000 Gary Marcus, Julien Garran \u0026 Jack Gamble.md"
+      ],
+      "aliases": [
+        "Nvidia stock wealth effect on GDP",
+        "~1.5 points of GDP from Nvidia wealth effect"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "ontology-construction": {
+      "article_path": "wiki/concepts/ontology-construction.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "ontology development methodology"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "ontology-guardrails": {
+      "article_path": "wiki/concepts/ontology-guardrails.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "ontologies as guardrails",
+        "semantic guardrails for agents",
+        "logical constraints wrapped around LLMs",
+        "guardrail enforcement points inside the agent loop"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "output-semantic-validation": {
+      "article_path": "wiki/concepts/output-semantic-validation.md",
+      "sources": [
+        "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md",
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "semantic output checking",
+        "post-execution tool output validation",
+        "checking tool outputs against task semantics",
+        "tool output checked against task semantics"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "partial-dark-factory": {
+      "article_path": "wiki/concepts/partial-dark-factory.md",
+      "sources": [
+        "../corpus/He Built An AI Software Factory From Scratch, Here's What He Learned.md"
+      ],
+      "aliases": [
+        "how dark individual parts of a process can become",
+        "darkening process steps"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "practitioner-independent-convergence": {
+      "article_path": "wiki/concepts/practitioner-independent-convergence.md",
+      "sources": [
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "independent convergence on ATDD"
+      ],
+      "last_compiled": "2026-12-02T19:47:52Z"
+    },
+    "qa-procedures": {
+      "article_path": "wiki/concepts/qa-procedures.md",
+      "sources": [
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "quality assurance procedures"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "quality-metrics": {
+      "article_path": "wiki/concepts/quality-metrics.md",
+      "sources": [
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "red-green-refactor": {
+      "article_path": "wiki/concepts/red-green-refactor.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "red-green-refactor cycle",
+        "red/green/refactor",
+        "fine-grained red-green",
+        "fine-grained red-green-refactor"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "skill-description-matching": {
+      "article_path": "wiki/concepts/skill-description-matching.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "description-driven skill invocation",
+        "skill header description drives selection"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "skill-folder-structure": {
+      "article_path": "wiki/concepts/skill-folder-structure.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "skills are essentially folders",
+        "skill package",
+        "plain-English steps with examples and templates"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "skill-md-file": {
+      "article_path": "wiki/concepts/skill-md-file.md",
+      "sources": [
+        "../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "skill.md",
+        "skill manifest",
+        "skill markdown file"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "skills-supply-domain-expertise": {
+      "article_path": "wiki/concepts/skills-supply-domain-expertise.md",
+      "sources": [
+        "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"
+      ],
+      "aliases": [
+        "domain expertise as the missing ingredient",
+        "skills fill the domain expertise gap"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "test-driven-development": {
+      "article_path": "wiki/concepts/test-driven-development.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "TDD",
+        "test-driven design",
+        "test-first development"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "tool-call-validation": {
+      "article_path": "wiki/concepts/tool-call-validation.md",
+      "sources": [
+        "../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md"
+      ],
+      "aliases": [
+        "tool input validation",
+        "tool output checking against task semantics",
+        "tool input shape validation before execution"
+      ],
+      "last_compiled": "2026-12-02T18:15:14Z"
+    },
+    "unit-testing": {
+      "article_path": "wiki/concepts/unit-testing.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "unit tests",
+        "unit test"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "verification-bottleneck": {
+      "article_path": "wiki/concepts/verification-bottleneck.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "verification over code generation",
+        "only ship what you can verify",
+        "verification not generation",
+        "do not ship what you cannot verify"
+      ],
+      "last_compiled": "2026-12-02T14:30:55Z"
+    },
+    "verification-instead-of-code-review": {
+      "article_path": "wiki/concepts/verification-instead-of-code-review.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "no longer reads agent-written code",
+        "surrounding agents with verification constraints",
+        "no longer reads agent code"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    },
+    "what-how-separation": {
+      "article_path": "wiki/concepts/what-how-separation.md",
+      "sources": [
+        "../corpus/The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "corpus-The Industry Is Catching Up The Only Way to Generate AI Code That Works.md",
+        "The Industry Is Catching Up The Only Way to Generate AI Code That Works.md"
+      ],
+      "aliases": [
+        "freedom over how none over what",
+        "humans specify intent agents decide implementation",
+        "agent freedom over how but none over what"
+      ],
+      "last_compiled": "2026-12-02T18:45:59Z"
+    }
+  },
+  "format_version": 1,
+  "engine_version": "dev",
+  "created_at": "2026-12-02T09:43:56Z"
+}

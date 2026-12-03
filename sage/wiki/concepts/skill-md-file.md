@@ -1,0 +1,80 @@
+---
+concept: skill-md-file
+entity_type: concept
+aliases: ["skill markdown file", "skill.md"]
+sources: ["../corpus/Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead).md"]
+confidence: medium
+created_at: 2026-12-02T18:19:35Z
+---
+
+# skill.md
+
+## Definition
+
+The **skill.md** file is the key file inside every agent-skills|agent skill folder — the manifest that makes a plain folder into a skill. It is a markdown file whose header carries the skill's **name** and **description**, and whose body contains the steps for the job written in plain English. The surrounding folder can hold optional supporting material — examples, templates, or custom software specific to that skill — but skill.md is the entry point the agent reads to understand and execute the skill.
+
+In the words of Anthropic engineer Barry Jean (as heard in the source talk), skills are "essentially just folders," and skill.md is the file that makes each folder a skill. In the agent-skills-open-standard|open standard the file is conventionally written `SKILL.md`, but the role is identical: name, description, and instructions.
+
+## How it works
+
+### The three-layer stack
+
+Anthropic visualizes the agent stack in three layers (see agent-stack-computer-analysis… more precisely [[agent-stack-computer-analogy]]):
+
+1. **The model** — the AI model itself, analogous to a computer's chip.
+2. **The agent harness** — plain-English system prompts Anthropic pre-injects whenever you use claude-code|Claude Code, plus your own context (e.g., Claude.md files) and the agent's memory. This is analogous to the operating system.
+3. **The skills** — the apps installed on top, plugged into the agent as needed.
+
+A skill.md file lives in the third layer. Unlike harness-layer context (which is always pre-injected), skill content is loaded on demand. You do not buy a new computer for each new capability; you install an app — and you do not create a new agent for each task; you add a skill.
+
+### Routing via the description
+
+The **description field in the header matters most**. It is what Claude matches the user's request against to decide whether to "open the toolbox" at all. This creates a progressive-disclosure mechanism: the agent sees skill names and descriptions at all times, but only reads the full skill.md body — and any bundled assets — when a request matches the description and the skill is invoked. The mechanics of this matching are covered in [[skill-description-matching]].
+
+Because routing depends entirely on this match, the description functions as the skill's discovery surface: if a request is phrased in terms the description doesn't cover, the skill simply never activates.
+
+### File contents
+
+- **Header**: the skill's name and description — the routing metadata.
+- **Body**: step-by-step instructions for the job, in plain English rather than code.
+- **Folder (optional)**: examples, templates, and custom scripts or software the skill's instructions can reference; see [[skill-folder-structure]].
+
+### How skill.md files get written
+
+The source describes several creation paths:
+
+- **Level 0 — hand-writing it yourself**: explicitly not recommended; it skips Anthropic's accumulated best practices.
+- **Level 1 — Skill Creator**: the free skill bundled with Claude Code and listed out of the box in the Claude app. Tell Claude to use it by default for every new skill; it generates skill.md files following Anthropic's best practices. Example: a consultancy asking for a skill that turns call notes or transcripts into a one-page proposal, feeding in past proposals so it learns the firm's layout and tone.
+- **Level 2 — "do the job once, then skillify"**: the recommended default for most people. Do the task together with Claude once, have it watch every correction you make (correcting it "like an intern"), then ask it to pull the steps and corrections straight from the chat into a skill via Skill Creator. Each repeat run with new edge cases refines the skill.md further.
+- **Level 3 — visual demonstration**: for tasks where showing beats telling, using the Claude desktop app to demonstrate the task so the skill can capture what is hard to describe in words.
+
+### Scale in practice
+
+Because skill bodies load on demand rather than being pre-injected, one workspace can accumulate a large skill library without bloating every session. The source's presenter keeps a single workspace (Robo, roughly 600,000 files) and "skill maxes" that one agent instead of spawning fresh workspaces — the practical counterpart to the argument in [[general-agent-over-agent-fleet]].
+
+## Variants
+
+- **SOP-style skills**: skill.md's evolutionary origin was the written SOP — a list of steps for an agent to follow. The format has since outgrown this into a much broader tool.
+- **Asset-bundled skills**: the same skill.md format with folders containing templates, examples, and custom executable software specific to the skill.
+- **Skill Creator output**: skill.md files generated by the bundled Skill Creator skill, encoding Anthropic's authoring best practices.
+- **Session-derived skills**: skill.md files distilled from a live working session with corrections (level 2), such as the presenter's continuously refined "animate" skill used for consistent video animations.
+- **Cross-platform skills**: under the agent-skills-open-standard|open standard launched by Anthropic and adopted by more than 70 platforms — including ChatGPT, Cursor, and GitHub Copilot — a skill.md written for Claude works in other tools unchanged, paying dividends even if you switch providers.
+
+## Trade-offs
+
+- **The description is a single point of failure.** Since it is the only field the agent matches requests against, a vague or badly worded description makes a perfectly good skill invisible. Writing the description well is the highest-leverage authoring decision.
+- **Plain English, not enforced code.** Steps are natural-language instructions the model follows, not deterministic logic; results depend on the model's interpretation and require iterative refinement with edge cases rather than one-shot correctness.
+- **Maintenance shifts from agents to skills.** The source's core argument — fewer general agents loaded with excellent skills beat a fleet of hundreds of half-trained ones — means skill quality becomes the bottleneck: skills like the animate skill need continuous refinement across repeat runs.
+- **Hand-authoring is a trap.** Writing skill.md from scratch (level 0) is the one path the source never recommends, because it forgoes Anthropic's best practices; the recommended paths route generation through Skill Creator.
+- **Portability cuts both ways.** The open standard makes a skill.md portable — but only within the 70+ platforms that adopted the format.
+- **Context management works in your favor.** On-demand loading keeps the always-present footprint to just names and descriptions, so a 600,000-file workspace with a large skill library does not pay a per-session context tax for unused skills.
+
+## See also
+
+- [[agent-skills]]
+- [[agent-skills-open-standard]]
+- [[agent-stack-computer-analogy]]
+- [[claude-code]]
+- [[general-agent-over-agent-fleet]]
+- [[skill-description-matching]]
+- [[skill-folder-structure]]

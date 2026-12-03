@@ -1,0 +1,90 @@
+# sage-wiki trial configuration — see kb-factory notes/2026-12-02-sage-wiki-trial-plan.md
+# Language: z.ai GLM Coding Plan (OpenAI-compatible). Embeddings: local Ollama.
+
+version: 1
+project: sage-trial
+description: "Trial: agent-facing knowledge layer over the kb-factory corpus"
+
+sources:
+  - path: /corpus                # kb-factory/knowledge_base mounted read-only
+    type: auto
+    watch: false
+    read_only: true
+  - path: raw                    # project-local captures land here
+    type: auto
+    watch: false
+
+output: wiki
+
+api:
+  provider: openai-compatible
+  base_url: https://api.z.ai/api/coding/paas/v4
+  api_key: ${ZAI_API_KEY}
+  extra_params:
+    reasoning_effort: low        # z.ai 1210: GLM-5.3 cannot disable thinking; low keeps responses under v0.2.13's 120s client cap
+
+models:
+  summarize: glm-5.3-flash
+  extract: glm-5.3-flash
+  write: glm-5.3-flash            # all-flash; quality comparison vs glm-5.3 baseline (avg 0.75) not yet run
+  lint: glm-5.3-flash
+  query: glm-5.3-flash
+
+# Embeddings via Ollama's OpenAI-compatible endpoint. Uses bge-m3 by its
+# OWN name (8192 ctx, 1024 dims) — the shared name nomic-embed-text belongs
+# to the user's OpenCode indexes (768 dims) and must not be touched.
+# History: sage-wiki v0.2.13's Tier-2 OllamaEmbedder posts to legacy
+# /api/embeddings (capped ~2k tokens here), so Tier 0 through /v1/embeddings
+# is used instead; it requires a non-empty key, "ollama" is a placeholder
+# the server ignores.
+embed:
+  provider: openai-compatible
+  base_url: http://localhost:11434/v1
+  model: bge-m3
+  api_key: ollama
+
+
+compiler:
+  max_parallel: 4
+  debounce_seconds: 2
+  summary_max_tokens: 4000
+  article_max_tokens: 4000
+  extract_max_tokens: 16384      # GLM structured output truncated at 8192 on 2026-12-02
+  extract_batch_size: 2          # fewer summaries per extraction call
+  auto_commit: false             # trial: no git commits from compiles
+  auto_lint: true
+
+search:
+  hybrid_weight_bm25: 0.7
+  hybrid_weight_vector: 0.3
+  default_limit: 10
+  chunk_size: 500            # smaller chunks stay inside nomic-embed-text's 8k ctx
+  chunk_overlap_tokens: 80
+
+serve:
+  transport: stdio
+  port: 3333
+
+# Entity vocabulary for the corpus (person, tool, project, company).
+# Graph passes enabled in step 4 (see trial plan doc).
+ontology:
+  entity_types:
+    - name: person
+      description: "A human referenced in an entry, by name or role"
+    - name: tool
+      description: "Software, a product, a service, or a platform"
+    - name: project
+      description: "A named effort, repository, or initiative"
+    - name: company
+      description: "An organization or employer"
+  triples:
+    enabled: true
+    max_tokens: 16384           # GLM-5.3-flash reasoning consumed the 4096 default
+  resolve:
+    enabled: true
+    auto_apply_threshold: 1.0   # review-only: every merge waits for approval
+  communities:
+    enabled: true
+
+limits:
+  provider_timeout: 600s         # glm-5.3-flash reasoning exceeds the 120s default on triple extraction

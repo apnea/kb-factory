@@ -65,19 +65,23 @@ Notes); step 3 is next and needs `ZAI_API_KEY` exported in the shell.
 2. [x] Initialize `~/src/sage-trial/`; write `config.yaml` (z.ai api block,
    Ollama embed block, `/corpus` external read-only source); validate with
    `status`/`doctor`.
-3. [ ] First compile: `compile --estimate`, then compile the four current
+3. [x] First compile: `compile --estimate`, then compile the four current
    entries. Inspect `wiki/summaries/` and `wiki/concepts/`; specifically
-   check handling of "(as heard)" alias marks.
+   check handling of "(as heard)" alias marks. (2026-12-02/03: done over
+   five entries — summaries preserve the alias marks verbatim; concept
+   articles carry frontmatter aliases.)
 4. [x] Graph passes incrementally: triples; resolution at threshold 1.0 with
    alias pairs fed through `resolve --review` by hand; communities.
    (2026-12-02: triples produce evidenced edges — evidence span, confidence,
    source_doc, bi-temporal validity; review workflow exercised: 2 applies,
-   1 reject, 15 proposals pending user review; 3 community summaries in
-   wiki/communities/. GLM did not propose the "(as heard)" person aliases —
-   they stay with the sidecar alias table, as predicted.)
-5. Interaction: web UI on loopback for the human; MCP (stdio through
-   `docker run -i`, or SSE) wired into OpenCode; test `wiki_search`,
-   `wiki_graph_query`, `wiki_query`.
+   1 reject, 15 proposals pending user review. GLM did not propose the
+   "(as heard)" person aliases — they stay with the sidecar alias table,
+   as predicted. Community count settled at 23 after the full graph:
+   60 concepts, 193 entities, 266 relations.)
+5. [x] Interaction surfaces deployed: persistent Docker stack (Dockge,
+   ~/docker/stacks/sage-wiki) with web UI on 127.0.0.1:3333 and MCP SSE on
+   127.0.0.1:3444/sse (verified live). OpenCode wiring of the MCP endpoint
+   deferred at user request — resurface when wanted.
 6. Computational access, time-boxed: `/v1` REST from Python, bounded
    `ontology query`, read-only SQLite inspection. Verdict: is bulk export
    for own Leiden/centrality/term-cloud work practical?
@@ -154,9 +158,68 @@ corpus's deterministic "(as heard)" pairs.
     during extraction — working as documented. 18 resolution proposals
     surfaced; 2 high-confidence synonym merges applied, 1 wrong proposal
     rejected, 15 left for user review (`ontology resolve --review`).
-  - Known cosmetic issue: status reports "768-dim" provider label and a
-    dimension-mismatch warning; stored vectors are uniformly 1024-dim and
-    search works.
+  - Model-name collision repair (2026-12-03, user-approved): the overnight
+    state had `nomic-embed-text` aliased to bge-m3 weights, silently
+    mismatching the user's OpenCode codebase indexes (26 projects embed
+    via http://localhost:11434/v1 with nomic at 768 dims; runtime queries
+    would have hit 1024-dim responses). Fix: re-pulled nomic under its
+    original name (registry build, 768/2048 — indexes consistent again
+    with zero reindexing) and repointed sage-wiki's `embed:` block at
+    `bge-m3` by its own name (8192/1024; stored vectors unchanged). Both
+    models verified serving under distinct names. Lesson recorded: shared
+    infrastructure (ollama) is ask-first, and consumers should reference
+    dedicated model names, never shared ones.
+  - Known cosmetic issue: status reports a stale "768-dim" provider label
+    and a dimension-mismatch warning; stored vectors are uniformly
+    1024-dim and search works.
+  - Docker-stack SELinux pitfall, fixed same day: two containers sharing
+    one `:Z` volume = whichever starts last relabels the tree to its own
+    MCS category pair, locking the other out (webui worker got EACCES on
+    config.yaml; this also explains the previous evening's wedged
+    container). Fix: `:z` (shared label, container_file_t:s0, no
+    categories) on both services in the stack compose. Recreated and
+    verified: worker clean, search returns JSON, UI 200, MCP SSE live.
+- Round-3 findings (2026-12-03) — end-user query surfaces:
+  - Browser gap A: community markdown is not browsable or searchable in
+    the web UI (verified: a phrase unique to a community file returns only
+    concept hits). The files serve global queries and disk reading only.
+  - Browser gap B: the force-directed graph plots all ontology entities,
+    but only concept-type entities get articles (60 of 193; the rest are
+    persons, tools, claims, techniques, sources, artifacts, companies,
+    projects). Clicking an article-less node yields "Article not found"
+    (example: rpg-combat-challenge, a project entity extracted from the
+    software-factory entry, with definition and edges intact in the store).
+    By design at this version; knowledge is queryable, not rendered.
+  - Working alternatives, verified live: `query --scope global` answers
+    corpus-level questions from community summaries (CLI; also /v1/query
+    and MCP); `ontology query --entity X --depth N --direction both`
+    traverses article-less entities; `provenance` and `ontology list`
+    inspect lineage. The /v1 REST surface is broader than first assessed —
+    routes include entities, ontology, graph, provenance, query, search,
+    summaries, sources (param name is `query`, not `q`; by-id entity
+    detail 404s, use list + filter).
+  - Defect, global-query selection: asking "main themes across the whole
+    corpus" produced a themes brief drawn entirely from the densest
+    (Coyle-entry) community, while the 23 community files demonstrably
+    span all five entries (c0-12/13/16 = Gary Marcus macro content,
+    c0-14 = Anthropic hobbling, c0-0/10/11 = coding videos). The answer's
+    frontmatter listed only Coyle-derived concepts. Selection is seeded
+    before max_communities applies and is not configurable in tagged
+    docs. Mitigations: the digest script reads all community files
+    directly (no selection step — strongest option); multi-angle
+    questions; retest after an image bump.
+- Persistent Docker stack (2026-12-02 evening): deployed at
+  /home/pete/docker/stacks/sage-wiki/ (Dockge-managed), two lock-free
+  services sharing the mounts — `webui` (serve --ui, 127.0.0.1:3333) and
+  `mcp` (serve --transport sse, 127.0.0.1:3444, /sse verified live). z.ai
+  key in sage.env (0600), never in the repo. UI binds loopback by default,
+  so no token/allowlist needed. v0.2.13 doc drift: the tagged
+  self-hosted guide claims serve --ui exposes /v1 and /sse itself — in
+  reality /v1 exists (param name `query`, not `q`) but MCP needs the
+  separate `serve --transport sse` service. Compiles go through the UI
+  service's compile worker (serve.worker auto-compiles on source changes);
+  avoid one-shot `compile` containers while the stack runs (SQLite writer
+  contention). Reads/queries in parallel are fine.
 
 Step 3 command template:
 

@@ -2,16 +2,32 @@
 
 ## Current State
 
-Next step: sage-wiki trial step 5, MCP wiring into OpenCode (steps 1-4
-done 2026-12-02; see notes/2026-12-02-sage-wiki-trial-plan.md for the full
-round-2 findings — triples now produce evidenced edges; 15 entity-resolution
-proposals await user review via `ontology resolve --review`). Also pending:
-the "(as heard)" alias table stays manual — GLM resolution does not propose
-person-alias pairs. Canonical plan and status:
-notes/2026-12-02-sage-wiki-trial-plan.md. Run commands with the Docker
-template in the plan doc (`--network host`, `:Z` mounts,
-`-u $(id -u):$(id -g)`, key sourced from `~/.zai_api_key`). Never write
-into `knowledge_base/` from sage-wiki; it is mounted read-only. Corpus
+Sage-wiki runs as a persistent Docker stack (Dockge:
+/home/pete/docker/stacks/sage-wiki): web UI at http://localhost:3333 (UI +
+compile worker), MCP for agents at http://localhost:3444/sse. Embedding
+isolation restored 2026-12-03 (user-approved repair): ollama serves
+nomic-embed-text (768/2048, the original build — used by the user's 26
+OpenCode project indexes) and bge-m3 (8192/1024, sage-wiki's embed model
+under its own name); stack volumes use `:z` shared labels — see trial doc
+round-3 notes for the MCS relabel race. Steps 1-4
+done 2026-12-02 (triples produce evidenced edges; see
+notes/2026-12-02-sage-wiki-trial-plan.md for round-2 findings). Next
+steps: (a) wire the MCP endpoint into OpenCode's config and test agent
+tool calls; (b) user reviews the 15 pending entity-resolution proposals
+(`ontology resolve --review`); (c) step 6 computational-access probe —
+v0.2.13 /v1 has entities/ontology/graph/provenance/query routes (see
+round-3 findings in the trial doc); SQLite read-only remains the
+bulk-analysis fallback; (d) step 7 second KB under `hub`. Known
+deficiency to carry into the verdict: global-query community selection
+collapses to one community on corpus-overview questions — the digest
+script reading all community files directly is the robust end-user
+artifact. Also
+pending: the "(as heard)" alias table stays manual — GLM resolution does
+not propose person-alias pairs. Run commands with the Docker template in
+the plan doc (`--network host`, `:Z` mounts, key in `~/.zai_api_key`).
+One-shot `compile` containers must not run while the stack is up (writer
+contention) — drop sources and let the worker compile. Never write into
+`knowledge_base/` from sage-wiki; it is mounted read-only. Corpus
 context: notes/2026-12-01-knowledge-base-approaches.md.
 
 ## Future Enhancements
