@@ -4,7 +4,13 @@
 
 Sage-wiki runs as a persistent Docker stack (Dockge:
 /home/pete/docker/stacks/sage-wiki): web UI at http://localhost:3333 (UI +
-compile worker), MCP for agents at http://localhost:3444/sse. Embedding
+compile worker), MCP for agents at http://localhost:3444/sse. The
+sage-wiki project now lives IN this repo at sage/ (config.yaml, wiki/
+compiled output, raw/; .sage store gitignored) — migrated 2026-12-03
+from ~/src/sage-trial (that dir and the apnea/sage-trial GitHub repo are
+archived; a full pre-migration backup sits in
+~/src/sage-trial-backup/). Source reference:
+~/src/upstream/xoai/sage-wiki@v0.2.13. Embedding
 isolation restored 2026-12-03 (user-approved repair): ollama serves
 nomic-embed-text (768/2048, the original build — used by the user's 26
 OpenCode project indexes) and bge-m3 (8192/1024, sage-wiki's embed model

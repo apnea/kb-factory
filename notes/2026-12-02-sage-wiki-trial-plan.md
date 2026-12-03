@@ -220,6 +220,17 @@ corpus's deterministic "(as heard)" pairs.
   service's compile worker (serve.worker auto-compiles on source changes);
   avoid one-shot `compile` containers while the stack runs (SQLite writer
   contention). Reads/queries in parallel are fine.
+- Migration (2026-12-03, per plan): project moved into this repo at
+  sage/; stack mounts repointed (kb-factory/sage:/wiki:z,
+  kb-factory/knowledge_base:/corpus:z); .sage/wiki.db restored from the
+  pre-migration backup after a fresh-DB startup wedge (restore fixed it;
+  keep the DB backup — a half-written fresh DB wedges serve silently
+  before any log output); apnea/sage-trial archived on GitHub;
+  ~/src/sage-trial and ~/src/sage-trial-backup/ retained locally;
+  upstream source clone added at ~/src/upstream/xoai/sage-wiki@v0.2.13.
+  Pending separate session: main-branch image evaluation against the
+  known-defects list (back up the DB before first open — schema
+  migration risk).
 
 Step 3 command template:
 
