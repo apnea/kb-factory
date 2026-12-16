@@ -2,6 +2,20 @@
 
 ## Current State
 
+2026-12-16 host cutover: the machine install moved off the old nvme disk
+(now udisks-mounted at /run/media/pete/fedora) onto the current LUKS /home.
+This repo now lives canonically at /home/pete/src/kb-factory (rsync-verified
+copy; the old-disk copy is renamed kb-factory.pre-cutover-20261216 as a cold
+snapshot). The sage-wiki stack definition was copied to
+/home/pete/docker/stacks/sage-wiki and restarted; compose mounts resolve to
+/home/pete/src/kb-factory/{sage,knowledge_base} (verified via docker inspect).
+Serving verified: UI 200 at localhost:3333, MCP SSE at localhost:3444/sse,
+/v1 API on the UI port returns 60 concepts — note the /v1 routes live on
+3333, not the MCP port. sage-trial's unique leftovers (events/, usage.jsonl)
+are archived in-repo at sage/archive/sage-trial/. The old disk is cold
+storage: sage-trial, sage-trial-backup, the entire old docker tree, and the
+retired arr/dash/jelly/qbit stacks.
+
 Sage-wiki runs as a persistent Docker stack (Dockge:
 /home/pete/docker/stacks/sage-wiki): web UI at http://localhost:3333 (UI +
 compile worker), MCP for agents at http://localhost:3444/sse. The
@@ -9,7 +23,8 @@ sage-wiki project now lives IN this repo at sage/ (config.yaml, wiki/
 compiled output, raw/; .sage store gitignored) — migrated 2026-12-03
 from ~/src/sage-trial (that dir and the apnea/sage-trial GitHub repo are
 archived; a full pre-migration backup sits in
-~/src/sage-trial-backup/). Source reference:
+~/src/sage-trial-backup/ — that is /run/media/pete/fedora/home/pete/src/sage-trial-backup/
+on the old (cold-storage) disk). Source reference:
 ~/src/upstream/xoai/sage-wiki@v0.2.13. Embedding
 isolation restored 2026-12-03 (user-approved repair): ollama serves
 nomic-embed-text (768/2048, the original build — used by the user's 26
