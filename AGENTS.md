@@ -57,3 +57,13 @@ The rules start from classic guides and are tuned to one author, Yue Zhao. A Hou
 
 Full directive text, BAD/GOOD example pairs, and rationale per rule: see `.agent-style/RULES.md` in this project, or https://raw.githubusercontent.com/yzhao062/agent-style/v0.9.0/RULES.md for the pinned canonical source.
 <!-- END agent-style -->
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in `apnea/kb-factory` GitHub Issues, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain.md`.
