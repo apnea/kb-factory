@@ -101,7 +101,8 @@ to span tool and standard names as well as people, and confirming a tool's
 canonical name is a different lookup from confirming a person's spelling. OpenClaw in particular is not yet confirmed as the canonical name.
 An alias table mapping variants to canonical identities is the first
 component worth building, and it doubles as the data structure for the
-verification pass already planned in PLANNING.md, since verifying a name and
+verification pass already planned in
+notes/2026-12-20-backlog-candidates.md, since verifying a name and
 resolving its variants are the same lookup.
 
 The corpus's ontology talk (Coyle, "Ontologies as Guardrails for Agents",

@@ -1,82 +1,91 @@
 # kb-factory
 
-A small pipeline that turns YouTube videos into condensed, style-consistent
-knowledge-base entries. It replaces copy-pasting transcripts into free
-web tools: one command fetches the captions, condenses them, and writes a
-markdown entry named after the video.
+A workspace for exploring **sage-wiki** as the agent-facing knowledge layer
+over a corpus of video-transcript summaries. The repo began as a pipeline
+that turns YouTube videos into knowledge-base entries; that pipeline is now
+background machinery. ADR-0001 records the re-scope, and `GLOSSARY.md`
+defines the terms used below.
 
-We use the [agent-style](.agent-style/RULES.md) rules in every prompt because
-they make a measurable difference:
+## Layout
 
-- Regenerated entries dropped all em dashes and contractions and gained
-  consistent title-case headings.
-- The style travels with the pipeline, so entries stay consistent across
-  runs and models.
-- The rules live in `AGENTS.md`, so a new agent-style version flows into
-  future ingests with no maintenance.
+- `sage/` — the sage-wiki project: `config.yaml`, `raw/` sources, `wiki/`
+  compiled output
+- `knowledge_base/` — the corpus: five KB entries produced during the
+  sage-wiki trial; mounted read-only into the stack
+- `scripts/` — the corpus pipeline (`ingest.sh`, `kb-prompt.md`), parked but
+  runnable
+- `notes/` — dated research and trial notes
+- `GLOSSARY.md` — domain terms; `docs/adr/` — decisions; `docs/agents/` —
+  skill configuration
 
-## How it works
+## Sage-wiki
 
-```
-YouTube URL
-   |
-   v
-summarize            caption fetch (published tracks first, yt-dlp fallback)
-   |                 + LLM condensing (task prompt + agent-style rules)
-   v
-knowledge_base/<video title>.md
-```
+sage-wiki runs as a persistent Docker stack managed by Dockge at
+`/home/pete/docker/stacks/sage-wiki`:
 
-Two prompt layers steer the output, combined at runtime by `scripts/ingest.sh`:
+- Web UI: http://localhost:3333 (UI and compile worker)
+- MCP for agents: http://localhost:3444/sse
+- `/v1` API: served on 3333 (the UI port), not on the MCP port
 
-- `scripts/kb-prompt.md` — the task: strip sponsor reads and filler, keep every
-  substantive claim, and append a "People and Artifacts Referenced" section
-  listing everyone the speaker names with their papers, tools, books, and repos.
-- `AGENTS.md` — the [agent-style](.agent-style/RULES.md) writing ruleset,
-  included verbatim so updated versions flow in automatically.
+The upstream source reference is `~/src/upstream/xoai/sage-wiki@v0.2.13`.
+Embeddings come from local ollama: nomic-embed-text (768 dims, context 2048)
+for the OpenCode project indexes, and bge-m3 (8192/1024) for sage-wiki under
+its own model name. Stack volumes carry `:z` shared labels; see the round-3
+notes in the trial plan for the MCS relabel race.
 
-Entries carry a provenance header (title, source URL, ingest date). Names
-mis-transcribed by auto-captions are marked inline as "(as heard: ...)".
+## Operations
 
-## Requirements
+- Run one-off sage commands with the Docker template in the trial plan
+  (`--network host`, `:z` mount labels, `ZAI_API_KEY` from
+  `~/.zai_api_key`).
+- Never write into `knowledge_base/` from sage-wiki: the mount is read-only,
+  and the pipeline is the only writer.
+- Never run one-shot compile containers while the stack is up (writer
+  contention). Drop sources into `sage/raw/` and let the worker compile.
+- The "(as heard)" alias table stays manual: GLM entity resolution does not
+  propose person-alias pairs.
 
-- Node.js 24+ and [`summarize`](https://github.com/steipete/summarize):
-  `npm install -g @steipete/summarize`
-- An authenticated model backend. The default is the
-  [OpenCode](https://opencode.ai) CLI (`--cli opencode`), which reuses your
-  existing login (here: the Z.ai GLM coding plan). Alternative: a free
-  OpenRouter key in the environment (`OPENROUTER_API_KEY`), then `-m free`.
-- `yt-dlp` on PATH (used for title lookup and caption fallback).
-- [agent-style](.agent-style/RULES.md), the writing-ruleset prompt payload.
-  It is installed in this repo (`AGENTS.md` plus `.agent-style/RULES.md`), so
-  a clone already contains it. It is still a requirement rather than optional
-  documentation: `scripts/ingest.sh` reads `AGENTS.md` and folds it into every
-  prompt, so the pipeline fails or loses its style rules without it.
+Known deficiency carried toward the trial verdict: global-query community
+selection collapses to one community on corpus-overview questions, so the
+digest script that reads all community files directly is the robust
+end-user artifact.
 
-## Usage
+## Background: the corpus pipeline
+
+The pipeline turns a YouTube URL into a KB entry: `scripts/ingest.sh` fetches
+captions (published tracks first, yt-dlp fallback), condenses them through
+the task prompt (`scripts/kb-prompt.md`) combined with the agent-style
+payload (`AGENTS.md`), and writes `knowledge_base/<video title>.md` with a
+provenance header. The five current entries exist because of the sage-wiki
+trial; the pipeline is parked but runnable, and it remains the only way to
+grow the corpus.
+
+Requirements: Node.js 24+ with the summarize CLI
+(`npm install -g @steipete/summarize`), an authenticated model backend (the
+OpenCode CLI by default; a free `OPENROUTER_API_KEY` with `-m free` works
+too), and yt-dlp on PATH.
+
+Usage:
 
 ```bash
 scripts/ingest.sh "https://www.youtube.com/watch?v=VIDEO_ID"
 scripts/ingest.sh -m free "https://youtu.be/VIDEO_ID"   # OpenRouter free tier
 ```
 
-Multiple URLs per call work. After ingesting, rebuild the semantic index for
-`knowledge_base/` in your editor/agent setup (here: `/index` in OpenCode,
-registered in `.opencode/codebase-index.json`).
+After ingesting, rebuild the semantic index for `knowledge_base/` (`/index`
+in OpenCode; registered in `.opencode/codebase-index.json`). Entries are
+grounded in the transcript only; names garbled by auto-captions are flagged
+inline as "(as heard: ...)", and enrichment (canonical links, attributions
+the video does not state) is a separate manual pass. Pending corpus ideas
+live in `notes/2026-12-20-backlog-candidates.md` for review.
 
-## Layout
+## Notes
 
-```
-knowledge_base/    generated entries (the point of the repo)
-scripts/           ingest.sh + the task prompt
-AGENTS.md          style ruleset payload, combined into every ingest prompt
-.agent-style/      full agent-style rule bodies (reference)
-.opencode/         knowledge-base registration for semantic search
-```
-
-## Caveats
-
-Auto-captions garble names. Entries flag suspicious ones with "(as heard:)".
-Entries are grounded in the transcript only; enrichment (canonical links,
-attributions the video does not state) is a separate manual pass. Generated
-on this machine with `summarize` + OpenCode/GLM.
+- `notes/2026-12-02-sage-wiki-trial-plan.md`: the trial plan and round
+  findings
+- `notes/2026-12-01-knowledge-base-approaches.md`: corpus-capabilities
+  research (supersedes the 2026-11-29 reviewed note)
+- `notes/2026-12-20-backlog-candidates.md`: candidate work items distilled
+  from the former PLANNING.md, awaiting review
+- The 2026-12-16 host cutover moved this repo to `/home/pete/src/kb-factory`;
+  the old disk is cold storage, and git history holds the details
