@@ -14,9 +14,10 @@ defines the terms used below.
   sage-wiki trial; mounted read-only into the stack
 - `scripts/` — the corpus pipeline (`ingest.sh`, `kb-prompt.md`), parked but
   runnable
-- `knowledge_base/` — dated research and trial notes; the OpenCode semantic
-  index (`/index`; registered in `.opencode/codebase-index.json`) covers
-  this directory, not the corpus
+- `knowledge_base/` — dated research and trial notes. The OpenCode
+  knowledge-base registration (`.opencode/codebase-index.json`) covers
+  this directory, not the corpus; the project-wide `/index` indexes the
+  whole repo, corpus included
 - `GLOSSARY.md` — domain terms; `docs/adr/` — decisions; `docs/agents/` —
   skill configuration
 
@@ -74,8 +75,8 @@ scripts/ingest.sh "https://www.youtube.com/watch?v=VIDEO_ID"
 scripts/ingest.sh -m free "https://youtu.be/VIDEO_ID"   # OpenRouter free tier
 ```
 
-Entries are
-grounded in the transcript only; names garbled by auto-captions are flagged
+Entries are grounded in the transcript only; names garbled by
+auto-captions are flagged
 inline as "(as heard: ...)", and enrichment (canonical links, attributions
 the video does not state) is a separate manual pass. Pending corpus ideas
 live in `knowledge_base/2026-12-20-backlog-candidates.md` for review.

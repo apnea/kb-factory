@@ -1,7 +1,6 @@
 # Knowledge Base Capabilities: Reference Note
 
-Date: 2026-12-01. Supersedes
-knowledge_base/2026-11-29-knowledge-base-approaches.reviewed.md. Question: what can we
+Date: 2026-12-01. Supersedes the 2026-11-29 reviewed note. Question: what can we
 build on top of a corpus of transcript-summary entries, with emphasis on a
 knowledge cloud digest, clustered themes, and key entities? This note maps
 each goal to the current leading methods and to practical open-source tools,

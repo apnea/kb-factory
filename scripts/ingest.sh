@@ -10,12 +10,12 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KB_DIR="$DIR/../corpus"
+CORPUS_DIR="$DIR/../corpus"
 PROMPT="$DIR/kb-prompt.md"
 # Run summarize from the repo root so the opencode session deterministically
 # loads this project's AGENTS.md (plus the global ~/.config/opencode one).
 cd "$DIR/.."
-mkdir -p "$KB_DIR"
+mkdir -p "$CORPUS_DIR"
 
 # Combine the task prompt with the agent-style payload (AGENTS.md) as-is, so
 # updated agent-style versions flow in without editing this script. We use
@@ -66,7 +66,7 @@ fi
 for url in "${urls[@]}"; do
   title="$(yt-dlp --no-playlist --skip-download --print '%(title)s' "$url")"
   slug="$(printf '%s' "$title" | sed 's@[/:*?"<>|#]@@g' | tr -s ' ' | sed 's/^ //;s/ $//' | cut -c1-120)"
-  out="$KB_DIR/$slug.md"
+  out="$CORPUS_DIR/$slug.md"
   echo "ingesting $url"
   echo "  -> $out"
   {

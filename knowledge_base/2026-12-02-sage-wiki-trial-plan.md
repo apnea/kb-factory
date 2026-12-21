@@ -12,7 +12,7 @@ mechanical.
 1. Capture stays with the existing ingest pipeline (`ingest.sh` through
    OpenCode), extensible to other input types. Any trial tool must not take
    ownership of `corpus/`.
-2. The knowledge base must serve both a human (browse, search) and agents
+2. sage-wiki must serve both a human (browse, search) and agents
    (MCP tools), from the same store.
 3. Computational work on the artifacts (knowledge cloud, community
    analyses, graph analyses) must remain possible, ideally without coupling

@@ -15,8 +15,9 @@ _Avoid_: knowledge base, the KB, the data
 
 **KB entry**:
 One markdown file summarizing one video: a condensed transcript with a
-provenance header and a "People and Artifacts Referenced" section. The
-"KB" prefix is pipeline-era jargon, unrelated to the **knowledge base**.
+provenance header and a "People and Artifacts Referenced" section. Lives in
+`corpus/`. The "KB" prefix is pipeline-era jargon, unrelated to the
+**knowledge base**.
 _Avoid_: article, document, note
 
 **Knowledge base**:
