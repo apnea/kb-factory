@@ -11,10 +11,12 @@ defines the terms used below.
 - `sage/` — the sage-wiki project: `config.yaml`, `raw/` sources, `wiki/`
   compiled output
 - `corpus/` — the corpus: five KB entries produced during the
-  sage-wiki trial; mounted read-only into the stack
+  sage-wiki trial; mounted read-only into the stack. The OpenCode semantic
+  index (`/index`; registered in `.opencode/codebase-index.json`) covers
+  `knowledge_base/` (the notes), not the corpus.
 - `scripts/` — the corpus pipeline (`ingest.sh`, `kb-prompt.md`), parked but
   runnable
-- `notes/` — dated research and trial notes
+- `knowledge_base/` — dated research and trial notes
 - `GLOSSARY.md` — domain terms; `docs/adr/` — decisions; `docs/agents/` —
   skill configuration
 
@@ -76,15 +78,15 @@ Entries are
 grounded in the transcript only; names garbled by auto-captions are flagged
 inline as "(as heard: ...)", and enrichment (canonical links, attributions
 the video does not state) is a separate manual pass. Pending corpus ideas
-live in `notes/2026-12-20-backlog-candidates.md` for review.
+live in `knowledge_base/2026-12-20-backlog-candidates.md` for review.
 
 ## Notes
 
-- `notes/2026-12-02-sage-wiki-trial-plan.md`: the trial plan and round
+- `knowledge_base/2026-12-02-sage-wiki-trial-plan.md`: the trial plan and round
   findings
-- `notes/2026-12-01-knowledge-base-approaches.md`: corpus-capabilities
+- `knowledge_base/2026-12-01-knowledge-base-approaches.md`: corpus-capabilities
   research (supersedes the 2026-11-29 reviewed note)
-- `notes/2026-12-20-backlog-candidates.md`: candidate work items distilled
+- `knowledge_base/2026-12-20-backlog-candidates.md`: candidate work items distilled
   from the former PLANNING.md, awaiting review
 - The 2026-12-16 host cutover moved this repo to `/home/pete/src/kb-factory`;
   the old disk is cold storage, and git history holds the details

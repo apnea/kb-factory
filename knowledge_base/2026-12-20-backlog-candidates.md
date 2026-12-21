@@ -48,7 +48,7 @@ Parse the "People and Artifacts Referenced" sections of all entries into an
 entity graph (person to artifact to video) and render it as an interactive
 HTML force-directed graph with pyvis, fed by per-entry entity sidecars
 (JSON or YAML) written at ingest. Stage 1 of
-notes/2026-12-01-knowledge-base-approaches.md.
+knowledge_base/2026-12-01-knowledge-base-approaches.md.
 
 **Knowledge cloud digest**
 Periodic one-page distillation of the whole corpus: theme clusters from
@@ -76,5 +76,5 @@ confirmed canonical names and links. Shares the alias table with entity
 resolution.
 
 **Static-site export**
-Publish `knowledge_base/` as a browsable site with search, for example via
+Publish `corpus/` as a browsable site with search, for example via
 GitHub Pages.

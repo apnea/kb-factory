@@ -1,6 +1,6 @@
 # Sage-Wiki Trial Plan
 
-Date: 2026-12-02. Companion to notes/2026-12-01-knowledge-base-approaches.md,
+Date: 2026-12-02. Companion to knowledge_base/2026-12-01-knowledge-base-approaches.md,
 which concluded that no finished product ships this repository's goal (a
 periodic one-page digest with theme clusters, ranked entities, and a term
 cloud over a plain markdown corpus) and that sage-wiki is the nearest
@@ -11,7 +11,7 @@ mechanical.
 
 1. Capture stays with the existing ingest pipeline (`ingest.sh` through
    OpenCode), extensible to other input types. Any trial tool must not take
-   ownership of `knowledge_base/`.
+   ownership of `corpus/`.
 2. The knowledge base must serve both a human (browse, search) and agents
    (MCP tools), from the same store.
 3. Computational work on the artifacts (knowledge cloud, community
@@ -87,7 +87,7 @@ Notes); step 3 is next and needs `ZAI_API_KEY` exported in the shell.
    for own Leiden/centrality/term-cloud work practical?
 7. Second KB (health/nutrition) with sample docs, both under `hub`; confirm
    cross-search with graph separation.
-8. Verdict note in `notes/`, scoring four gates: extraction quality,
+8. Verdict note in `knowledge_base/`, scoring four gates: extraction quality,
    agent UX, extensibility, multi-KB story.
 
 ## Decision Gates
@@ -239,7 +239,7 @@ docker run --rm --network host \
   -e ZAI_API_KEY \
   -u $(id -u):$(id -g) \
   -v ~/src/sage-trial:/wiki:Z \
-  -v /home/pete/src/kb-factory/knowledge_base:/corpus:Z \
+  -v /home/pete/src/kb-factory/corpus:/corpus:Z \
   ghcr.io/xoai/sage-wiki:v0.2.13 compile --estimate
 ```
 

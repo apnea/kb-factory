@@ -1,7 +1,7 @@
 # Knowledge Base Capabilities: Reference Note
 
 Date: 2026-12-01. Supersedes
-notes/2026-11-29-knowledge-base-approaches.reviewed.md. Question: what can we
+knowledge_base/2026-11-29-knowledge-base-approaches.reviewed.md. Question: what can we
 build on top of a corpus of transcript-summary entries, with emphasis on a
 knowledge cloud digest, clustered themes, and key entities? This note maps
 each goal to the current leading methods and to practical open-source tools,
@@ -102,7 +102,7 @@ canonical name is a different lookup from confirming a person's spelling. OpenCl
 An alias table mapping variants to canonical identities is the first
 component worth building, and it doubles as the data structure for the
 verification pass already planned in
-notes/2026-12-20-backlog-candidates.md, since verifying a name and
+knowledge_base/2026-12-20-backlog-candidates.md, since verifying a name and
 resolving its variants are the same lookup.
 
 The corpus's ontology talk (Coyle, "Ontologies as Guardrails for Agents",
@@ -340,7 +340,7 @@ every downstream feature becomes incremental.
   2026; Splink, Zingg, and dedupe documentation via the Awesome Entity
   Resolution list
 - Coyle, "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley",
-  knowledge_base/ entry ingested 2026-11-30; source of the taxonomy,
+  corpus/ entry ingested 2026-11-30; source of the taxonomy,
   ontology, knowledge graph, guardrails ladder, the borrow list (schema.org,
   FOAF, SKOS), Onto Explorer, owl:sameAs identity merging, and the Pydantic,
   SHACL, SPARQL, SWRL, ODRL, and PROV-O toolkit
