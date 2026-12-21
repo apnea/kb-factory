@@ -57,14 +57,17 @@ a term cloud from YAKE or KeyBERT, and one LLM summary pass. Note: this is
 already the robust artifact for the community-collapse deficiency, so it
 overlaps with the verdict work above.
 
-**Index-powered queries (scripts/ask.sh)**
-Retrieve relevant entries from the semantic index and answer questions with
-citations back to specific entries.
+**Corpus ask script (scripts/ask.sh)**
+Retrieve relevant entries through sage-wiki's hybrid search (BM25 plus
+vectors; /v1 API on port 3333 or the MCP search tools) and answer questions
+with citations back to specific entries. The OpenCode semantic index is not
+a candidate here: since 2026-12-21 it covers the notes, not the corpus.
 
 **Overlap detection**
-Before ingesting a new video, query the index for semantically similar
-existing entries to flag duplicate coverage or merge candidates. Entry-to-entry
-similarity over the existing embeddings covers this without topic modeling.
+Before ingesting a new video, search sage-wiki for semantically similar
+existing entries to flag duplicate coverage or merge candidates.
+Entry-to-entry similarity over sage-wiki's bge-m3 embeddings covers this
+without topic modeling.
 
 **Channel and playlist ingest**
 Bulk mode for a channel or playlist, with per-channel digests and
