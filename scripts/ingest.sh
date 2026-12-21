@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ingest YouTube URLs into knowledge_base/ using summarize.
+# Ingest YouTube URLs into corpus/ using summarize.
 # Default backend: opencode (Z.ai coding plan via the local opencode login).
 # With -m free, routes through the built-in OpenRouter free-model preset
 # instead — requires OPENROUTER_API_KEY (env or ~/.summarize/config.json env);
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KB_DIR="$DIR/../knowledge_base"
+KB_DIR="$DIR/../corpus"
 PROMPT="$DIR/kb-prompt.md"
 # Run summarize from the repo root so the opencode session deterministically
 # loads this project's AGENTS.md (plus the global ~/.config/opencode one).

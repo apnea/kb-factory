@@ -6,7 +6,7 @@ project: sage-trial
 description: "Trial: agent-facing knowledge layer over the kb-factory corpus"
 
 sources:
-  - path: /corpus                # kb-factory/knowledge_base mounted read-only
+  - path: /corpus                # kb-factory/corpus mounted read-only
     type: auto
     watch: false
     read_only: true

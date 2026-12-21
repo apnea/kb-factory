@@ -2,7 +2,7 @@
 
 A workspace for exploring **sage-wiki** as the agent-facing knowledge layer
 over a corpus of video-transcript summaries. The repo began as a pipeline
-that turns YouTube videos into knowledge-base entries; that pipeline is now
+that turns YouTube videos into KB entries; that pipeline is now
 background machinery. ADR-0001 records the re-scope, and `GLOSSARY.md`
 defines the terms used below.
 
@@ -10,7 +10,7 @@ defines the terms used below.
 
 - `sage/` — the sage-wiki project: `config.yaml`, `raw/` sources, `wiki/`
   compiled output
-- `knowledge_base/` — the corpus: five KB entries produced during the
+- `corpus/` — the corpus: five KB entries produced during the
   sage-wiki trial; mounted read-only into the stack
 - `scripts/` — the corpus pipeline (`ingest.sh`, `kb-prompt.md`), parked but
   runnable
@@ -38,7 +38,7 @@ notes in the trial plan for the MCS relabel race.
 - Run one-off sage commands with the Docker template in the trial plan
   (`--network host`, `:z` mount labels, `ZAI_API_KEY` from
   `~/.zai_api_key`).
-- Never write into `knowledge_base/` from sage-wiki: the mount is read-only,
+- Never write into `corpus/` from sage-wiki: the mount is read-only,
   and the pipeline is the only writer.
 - Never run one-shot compile containers while the stack is up (writer
   contention). Drop sources into `sage/raw/` and let the worker compile.
@@ -55,7 +55,7 @@ end-user artifact.
 The pipeline turns a YouTube URL into a KB entry: `scripts/ingest.sh` fetches
 captions (published tracks first, yt-dlp fallback), condenses them through
 the task prompt (`scripts/kb-prompt.md`) combined with the agent-style
-payload (`AGENTS.md`), and writes `knowledge_base/<video title>.md` with a
+payload (`AGENTS.md`), and writes `corpus/<video title>.md` with a
 provenance header. The five current entries exist because of the sage-wiki
 trial; the pipeline is parked but runnable, and it remains the only way to
 grow the corpus.
@@ -72,8 +72,7 @@ scripts/ingest.sh "https://www.youtube.com/watch?v=VIDEO_ID"
 scripts/ingest.sh -m free "https://youtu.be/VIDEO_ID"   # OpenRouter free tier
 ```
 
-After ingesting, rebuild the semantic index for `knowledge_base/` (`/index`
-in OpenCode; registered in `.opencode/codebase-index.json`). Entries are
+Entries are
 grounded in the transcript only; names garbled by auto-captions are flagged
 inline as "(as heard: ...)", and enrichment (canonical links, attributions
 the video does not state) is a separate manual pass. Pending corpus ideas

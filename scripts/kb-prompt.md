@@ -1,4 +1,4 @@
-You turn video transcripts into knowledge-base entries. You receive the raw
+You turn video transcripts into KB entries. You receive the raw
 captions of one video. Write plain markdown only, no commentary about the task.
 
 Content rules:

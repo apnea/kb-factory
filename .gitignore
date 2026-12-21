@@ -11,7 +11,7 @@ Thumbs.db
 !.opencode/codebase-index.json
 opencode.json
 
-# Sage-wiki trial project (corpus stays in knowledge_base/)
+# Sage-wiki trial project (sage/ working state only)
 sage/.sage/
 sage/events/
 sage/sage.env
