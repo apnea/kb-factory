@@ -9,14 +9,20 @@ that compiles over it.
 ## Language
 
 **Corpus**:
-The full set of **KB entries**; produced by the **pipeline**, consumed
-read-only by **sage-wiki**.
+The full set of **KB entries** in `corpus/`; produced by the **pipeline**,
+consumed read-only by **sage-wiki**.
 _Avoid_: knowledge base, the KB, the data
 
 **KB entry**:
 One markdown file summarizing one video: a condensed transcript with a
-provenance header and a "People and Artifacts Referenced" section.
+provenance header and a "People and Artifacts Referenced" section. The
+"KB" prefix is pipeline-era jargon, unrelated to the **knowledge base**.
 _Avoid_: article, document, note
+
+**Knowledge base**:
+The notes collection: dated research and trial notes living in
+`knowledge_base/`, covered by the OpenCode semantic index.
+_Avoid_: the KB; using it for the **corpus**
 
 **Pipeline**:
 The ingest machinery that turns a YouTube video into a **KB entry**.

@@ -11,12 +11,12 @@ defines the terms used below.
 - `sage/` — the sage-wiki project: `config.yaml`, `raw/` sources, `wiki/`
   compiled output
 - `corpus/` — the corpus: five KB entries produced during the
-  sage-wiki trial; mounted read-only into the stack. The OpenCode semantic
-  index (`/index`; registered in `.opencode/codebase-index.json`) covers
-  `knowledge_base/` (the notes), not the corpus.
+  sage-wiki trial; mounted read-only into the stack
 - `scripts/` — the corpus pipeline (`ingest.sh`, `kb-prompt.md`), parked but
   runnable
-- `knowledge_base/` — dated research and trial notes
+- `knowledge_base/` — dated research and trial notes; the OpenCode semantic
+  index (`/index`; registered in `.opencode/codebase-index.json`) covers
+  this directory, not the corpus
 - `GLOSSARY.md` — domain terms; `docs/adr/` — decisions; `docs/agents/` —
   skill configuration
 
