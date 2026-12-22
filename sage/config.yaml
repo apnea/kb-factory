@@ -40,7 +40,7 @@ models:
 embed:
   provider: openai-compatible
   base_url: http://localhost:11434/v1
-  model: bge-m3
+  model: qwen3-embedding:0.6b   # 1024-dim, 32k ctx; replaces bge-m3 2026-12-22 (bge-m3 lost from ollama at the host cutover; qwen3 scores higher on retrieval benches and was already pulled)
   api_key: ollama
 
 
@@ -77,6 +77,20 @@ ontology:
       description: "A named effort, repository, or initiative"
     - name: company
       description: "An organization or employer"
+  # Relation taxonomy (2026-12-22): builtin contradicts lists "challenges" and
+  # "disagrees with" as synonyms, which pulled criticism into contradiction
+  # edges (7 of 10 were artifacts; see knowledge_base/2026-12-22 note).
+  # Config cannot remove builtin synonyms (append-only), so contradict edges
+  # are constrained to idea-vs-idea types, and criticizes gives argument and
+  # criticism its own predicate. Both enforced post-extraction in Go.
+  relation_types:
+    - name: contradicts
+      valid_sources: [concept, claim, technique]
+      valid_targets: [concept, claim, technique]
+    - name: criticizes
+      synonyms: [criticizes, critiques, argues against, is skeptical of, warns about, disputes]
+      valid_sources: [person, claim, company]
+      valid_targets: [company, person, tool, project, concept, technique, claim]
   triples:
     enabled: true
     max_tokens: 16384           # GLM-5.3-flash reasoning consumed the 4096 default
