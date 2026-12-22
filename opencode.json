@@ -16,6 +16,8 @@
           "/home/pete/docker/stacks/sage-wiki/sage.env",
           "-v",
           "/home/pete/src/kb-factory/sage:/wiki:z",
+          "-v",
+          "/home/pete/src/kb-factory/corpus:/corpus:z",
           "ghcr.io/xoai/sage-wiki:v0.2.13",
           "serve",
           "--transport",
