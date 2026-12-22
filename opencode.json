@@ -1,0 +1,27 @@
+{
+  "mcp": {
+    "servers": {
+      "sage-wiki": {
+        "type": "local",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "-i",
+          "--network",
+          "host",
+          "-u",
+          "1000:1000",
+          "--env-file",
+          "/home/pete/docker/stacks/sage-wiki/sage.env",
+          "-v",
+          "/home/pete/src/kb-factory/sage:/wiki:z",
+          "ghcr.io/xoai/sage-wiki:v0.2.13",
+          "serve",
+          "--transport",
+          "stdio"
+        ]
+      }
+    }
+  }
+}

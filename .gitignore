@@ -6,10 +6,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# OpenCode session-local files; keep only the KB registration
+# OpenCode session-local files; keep only the KB registration and the
+# project MCP config (root opencode.json: localhost URLs only, no secrets)
 .opencode/*
 !.opencode/codebase-index.json
-opencode.json
 
 # Sage-wiki trial project (sage/ working state only)
 sage/.sage/
