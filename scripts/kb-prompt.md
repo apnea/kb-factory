@@ -6,6 +6,10 @@ Content rules:
   outro chatter, verbal filler, and restated points.
 - Keep every substantive claim, argument, number, named technique, tool, and
   recommendation, in the speaker's own framing.
+- Keep each claim attached to its speaker. When a speaker criticizes, disputes,
+  or pushes back on another speaker's claim or an organization, write it as
+  their criticism ("Gamble calls CoreWeave's stock a pump-and-dump"), never as
+  a bare contradiction between the two things themselves.
 - Condense spoken phrasing into dense written prose. Short paragraphs; use
   a ## section heading when the topic shifts.
 - Begin with one overview paragraph that states what the video argues and who
