@@ -2,36 +2,34 @@
 source: ../corpus/Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley.md
 source_type: article
 source_hash: sha256:7f94b1d3660912d91eda14b45d1af248326cc939144f6eb6e2e3a6e65ecb2ff0
-context_hash: 4ca1a0d304e9ba82
-compiled_at: 2026-12-02T18:13:37Z
+context_hash: a14c8f9fab6f58bb
+compiled_at: 2026-12-22T09:14:53Z
 chunk_count: 1
 ---
 
-## Key claims
+# Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley
 
-- An agent can emit a syntactically valid tool call that still violates the rules of its domain, so probabilistic LLMs require logical constraints wrapped around them. Coyle calls this combination neurosymbolic AI: "probabilistic reasoning on the inside, logical constraints on the outside."
-- LLMs store no facts and are not databases; their embeddings are points in a latent space. Hallucinations are not a flaw but a property of the probabilistic system ("a brain in a box, tokens in, tokens out").
-- By the Böhm–Jacopini theorem, sequence, conditionals, and loops suffice for Turing computability; giving a model control of loops therefore gives it the power to compute anything computable, which is why agent loops are powerful and why guardrails matter.
-- Guardrail enforcement points exist inside the agent loop itself: validate the shape of tool inputs before execution and examine tool outputs against task semantics before returning them.
-- Ontology construction follows a ladder: taxonomy (agreed glossary terms and synonyms) → ontology (classes and attributes enabling reasoning) → knowledge graph (the domain's actual facts) → guardrails (enforced constraints and rules).
-- Existing ontologies should be borrowed before inventing (schema.org, FOAF, SKOS). This inverts the old expert-systems scaling problem: the expertise stays in the organization, which supplies rules for its own processes, built top down from experts or bottom up from customer vocabulary.
-- Unlike entity-relationship diagrams, knowledge graph relations are themselves entities with properties (creator, time, source), yielding provenance for every relation.
+## Key claims
+- An LLM agent can emit a valid tool call that still violates domain rules; probabilistic models need logical constraints wrapped around them.
+- The combination of neural and logical elements is "neurosymbolic AI": probabilistic reasoning on the inside, logical constraints on the outside.
+- LLMs store no facts and are not databases; hallucinations are inherent to probabilistic systems, not a fixable flaw.
+- Giving models control of loops (sequence, conditionals, loops suffice for Turing computability per Böhm and Jacopini) makes agents computationally powerful, which raises safety concerns.
+- Guardrails should be placed inside the agent loop at defined data-flow points: input validation before a tool runs and output validation against task semantics afterward.
+- Ontology building proceeds in steps: taxonomy (shared definitions) → ontology (classes and attributes) → knowledge graph (domain facts) → enforced guardrails (rules and constraints).
+- Practitioners should reuse existing ontologies (schema.org, FOAF, SKOS) rather than inventing new ones; organizational expertise supplies rules top-down or bottom-up from customer terms.
+- Knowledge graph relations are entities with properties, enabling provenance tracking on every relation, unlike bare entity-relationship links.
 
 ## Methodology
-
-- Reading the agent loop as a data flow: a Python wrapper tokenizes the prompt, submits it with the list of available tools, the model returns a tool choice with parameters, the code executes it, the result feeds back, and the model words the reply. The while loop keys on the model's stop reason (finished, out of tokens, or requesting tool use). Guardrails slot between loop steps.
-- Using frontier-model hook points: Claude exposes session start/end, user prompt submit, permission request, pre-tool use, and post-tool use events, letting handlers attach without editing code (though the API shifts over time).
-- Building the ontology incrementally: RDFS assigns domains and ranges to relations (e.g., "orders" has domain customer, range product), so every order infers new triples; OWL adds transitive properties (Denver in Colorado, Colorado in the USA → Denver in the USA), inverse properties ("orders" flips to "ordered by"), and functional properties, with owl:sameAs merging two names into one entity.
-- Layered constraint tooling: Pydantic validates well-formed data (e.g., regex-constrained refund fields); SHACL checks JSON shape with per-field minimum/maximum counts; SPARQL queries relationships against the knowledge base; SWRL encodes logical rules defining policy; ODRL and PROV-O address policy, governance, and provenance.
-- Onto Explorer (on the Code Supreme AI website, an homage to Coltrane's A Love Supreme) takes a domain description or documents and returns relevant existing ontologies with descriptions and term counts (e.g., 12 related FOAF terms). The PROV ontology contributes three core ideas: entities, activities that generate them, and human or software agents that validate them.
+- Conceptual framing of the agent loop (tokenize prompt → model chooses tool with parameters → code executes tool → result fed back → model words reply) read as a data flow with guardrail insertion points between steps.
+- Reference to frontier model hook systems (e.g., Claude's session start/end, prompt submit, permission, pre/post tool use events) as practical attachment points for handlers.
+- Layered construction of ontologies using RDFS (domain/range typing inferring triples), OWL (transitive, inverse, functional properties, owl:sameAs merging), and knowledge graphs.
+- Demonstration of a constraint toolchain: Pydantic (well-formed data, regex fields), SHACL (shape/count constraints on JSON), SPARQL (relationship queries), SWRL (logical policy rules), plus ODRL and PROV-O for policy, governance, and provenance.
+- Presentation of the speaker's Onto Explorer tool (Code Supreme AI), which maps a domain description to relevant existing ontologies with term counts.
 
 ## Results
-
-- A concrete guardrail architecture: input-shape validation before tool execution and semantic output validation after, attachable via model hook events rather than code edits.
-- A repeatable ontology-building process: start from agreed definitions (illustrated by the hot-dog-as-sandwich question), borrow established vocabularies, define hierarchies object-oriented style (a customer is a kind of person; an elite customer a kind of both), then enforce constraints with the tool stack above.
-- Provenance-bearing relations: because graph relations carry properties, every relation records creator, time, and source.
-- Historical framing: agentic AI descends from McCarthy (who coined "artificial intelligence") and Minsky's Society of Mind; ontologies run from Aristotle through Quine's bound-variable criterion to Gruber's definition of an ontology as a formal specification of a shared conceptualization.
+- A practical architecture for safe agents: neurosymbolic design with hooks at loop boundaries, validated inputs and outputs, and ontology-backed rules.
+- A reusable pipeline: borrow ontologies, build hierarchies and typed relations, attach constraints via Pydantic/SHACL/SPARQL/SWRL, and track provenance (entities, activities, agents).
+- The claim that this inverts the failed expert-systems scaling problem: expertise remains in the organization, which supplies its own rules.
 
 ## Concepts
-
-neurosymbolic AI, guardrails, agent loop, LLM, hallucination, latent space, embeddings, tool use, stop reason, Böhm–Jacopini theorem, Turing computability, Society of Mind, artificial intelligence (McCarthy), ontology, taxonomy, knowledge graph, Gruber's formal specification of a shared conceptualization, Quine's bound-variable criterion, Aristotle's theory of being, schema.org, FOAF, SKOS, RDFS, domain and range, triple inference, OWL, transitive properties, inverse properties, functional properties, owl:sameAs, entity-relationship diagram vs. knowledge graph relation, provenance, Pydantic, SHACL, SPARQL, SWRL, ODRL, PROV-O, entities/activities/agents (PROV), Onto Explorer, Code Supreme AI, Claude hook events, pre-tool use, post-tool use, expert systems, ontology pick and roll
+neurosymbolic AI, guardrails, agent loop, taxonomy, ontology, knowledge graph, latent space, hallucination, Turing computability, Böhm–Jacopini theorem, Society of Mind, Gruber's definition of ontology, tool calls, hooks (pre/post tool use), schema.org, FOAF, SKOS, provenance ontology (PROV-O), RDFS, domain and range, OWL, transitive properties, inverse properties, functional properties, owl:sameAs, Pydantic, SHACL, SPARQL, SWRL, ODRL, Onto Explorer, shared conceptualization, bound-variable criterion (Quine)
